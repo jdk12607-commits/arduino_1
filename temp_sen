@@ -29,5 +29,4 @@ void loop() {
   lcd.print(" F   ");
 
   delay(1000);
-
 }
