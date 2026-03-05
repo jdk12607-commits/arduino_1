@@ -1,0 +1,32 @@
+#include <LiquidCrystal.h>
+
+LiquidCrystal lcd(7, 6, 5, 4, 3, 2);
+
+#define TEMP_PIN A0
+
+void setup() {
+  lcd.begin(16, 2);
+}
+
+void loop() {
+  int analogValue = analogRead(TEMP_PIN);
+
+  // Invert the reading so it increases with temp
+  int invertedValue = 1023 - analogValue;
+
+  // Simple linear calibration using your sensor
+  // At room temp (~22°C ≈ 71.6°F) analog reading was 197
+  float celsius = (invertedValue - (1023 - 197)) * 0.12 + 22;
+
+  // Convert to Fahrenheit
+  float fahrenheit = celsius * 1.8 + 32;
+
+  lcd.setCursor(0, 0);
+  lcd.print("Temp (F):       "); // clear old text
+
+  lcd.setCursor(0, 1);
+  lcd.print(fahrenheit, 1);  // show 1 decimal
+  lcd.print(" F   ");
+
+  delay(1000);
+}
